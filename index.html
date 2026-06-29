@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 26th Birthday, My Dear Keon</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 18px 28px 90px;
+      color: #222;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.42;
+      background:
+        linear-gradient(rgba(245, 245, 245, 0.80), rgba(230, 230, 230, 0.84)),
+        url("20.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    p {
+      margin: 0;
+      display: block;
+      clear: both;
+      max-width: 920px;
+    }
+
+    img {
+      display: block;
+      clear: both;
+      transition: filter 0.45s ease, opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    img:hover {
+      filter: brightness(1.06) contrast(1.02);
+    }
+
+    .gap {
+      height: 18px;
+    }
+
+    .big-gap {
+      height: 30px;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.35);
+      z-index: 5000;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: rgba(52, 52, 52, 0.65);
+      transition: width 0.1s linear;
+    }
+
+    .open-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background:
+        linear-gradient(rgba(255, 248, 225, 0.62), rgba(255, 244, 210, 0.72)),
+        url("21.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .open-box {
+      background: rgba(255, 252, 241, 0.74);
+      padding: 34px 30px;
+      border-radius: 6px;
+      box-shadow: 0 12px 40px rgba(120, 92, 35, 0.18);
+      max-width: 430px;
+      border: 1px solid rgba(155, 111, 18, 0.22);
+    }
+
+    .open-title-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 8px 22px;
+    }
+
+    .open-title {
+      position: relative;
+      z-index: 2;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 16px;
+      font-weight: bold;
+      font-style: italic;
+      color: #9b6f12;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+      max-width: none;
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 2px solid rgba(155, 111, 18, 0.7);
+      width: 0;
+      animation:
+        typing 3.2s steps(38, end) forwards,
+        blinkCaret 0.75s step-end infinite;
+    }
+
+    .title-star {
+      position: absolute;
+      z-index: 1;
+      color: rgba(214, 164, 0, 0.62);
+      font-size: 15px;
+      animation: titleStarFloat 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .title-star.one {
+      top: -8px;
+      left: 0;
+      animation-delay: 0s;
+      font-size: 14px;
+    }
+
+    .title-star.two {
+      top: -14px;
+      right: 10px;
+      animation-delay: 0.8s;
+      font-size: 17px;
+    }
+
+    .title-star.three {
+      bottom: -10px;
+      left: 18px;
+      animation-delay: 1.5s;
+      font-size: 12px;
+    }
+
+    .title-star.four {
+      bottom: -12px;
+      right: 5px;
+      animation-delay: 2.1s;
+      font-size: 13px;
+    }
+
+    @keyframes titleStarFloat {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.28;
+      }
+      50% {
+        transform: translateY(-7px) rotate(8deg);
+        opacity: 0.78;
+      }
+      100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.28;
+      }
+    }
+
+    @keyframes typing {
+      from {
+        width: 0;
+      }
+      to {
+        width: 38ch;
+      }
+    }
+
+    @keyframes blinkCaret {
+      0%, 100% {
+        border-color: transparent;
+      }
+      50% {
+        border-color: rgba(155, 111, 18, 0.7);
+      }
+    }
+
+    .open-note {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      font-style: italic;
+      color: #555;
+      margin-bottom: 18px;
+      max-width: none;
+      line-height: 1.45;
+      opacity: 0;
+      animation: fadeNote 1.4s ease forwards;
+      animation-delay: 3.2s;
+    }
+
+    @keyframes fadeNote {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .open-button {
+      border: 1px solid rgba(40, 40, 40, 0.55);
+      background: rgba(255, 255, 255, 0.55);
+      padding: 12px 22px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      color: #222;
+      transition: 0.35s ease;
+      opacity: 0;
+      animation: fadeButton 1.2s ease forwards;
+      animation-delay: 4s;
+    }
+
+    @keyframes fadeButton {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .open-button:hover {
+      background: rgba(34, 34, 34, 0.82);
+      color: white;
+    }
+
+    .letter-content {
+      max-width: 980px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 1.1s ease, transform 1.1s ease;
+    }
+
+    body.letter-open .letter-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.letter-open .open-screen {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s ease;
+    }
+
+    .music-player {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 6000;
+      opacity: 0.96;
+      background: #f7e7a6;
+      padding: 8px;
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .music-player audio {
+      width: 270px;
+      height: 36px;
+      accent-color: #f7e7a6;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal.visible .highlight {
+      animation: highlightGlow 2.8s ease 1;
+    }
+
+    @keyframes highlightGlow {
+      0% {
+        box-shadow: 0 0 0 rgba(214, 164, 0, 0);
+        background-color: #fff0c9;
+      }
+      45% {
+        box-shadow: 0 0 14px rgba(214, 164, 0, 0.35);
+        background-color: #ffe7a3;
+      }
+      100% {
+        box-shadow: 0 0 0 rgba(214, 164, 0, 0);
+        background-color: #fff0c9;
+      }
+    }
+
+    .banner {
+      width: 415px;
+      height: auto;
+      margin-bottom: 8px;
+    }
+
+    .opening-row {
+      display: flex;
+      gap: 0;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      clear: both;
+    }
+
+    .opening-row img:first-child {
+      width: 305px;
+      height: 112px;
+      object-fit: cover;
+    }
+
+    .opening-row img:last-child {
+      width: 112px;
+      height: 112px;
+      object-fit: cover;
+    }
+
+    .image-row {
+      display: flex;
+      gap: 0;
+      align-items: flex-start;
+      margin: 6px 0;
+      clear: both;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .small-img {
+      width: 172px;
+      height: auto;
+      object-fit: cover;
+      margin: 6px 0;
+    }
+
+    .medium-img {
+      width: 230px;
+      height: auto;
+      object-fit: cover;
+      margin: 6px 0;
+    }
+
+    .wide-img {
+      width: 585px;
+      height: auto;
+      object-fit: cover;
+      margin: 6px 0;
+      max-width: 100%;
+    }
+
+    .row-img {
+      width: 244px;
+      height: 146px;
+      object-fit: cover;
+    }
+
+    .cosmos-row img {
+      width: 294px;
+      height: 165px;
+      object-fit: cover;
+    }
+
+    .ending-row img {
+      width: 194px;
+      height: 132px;
+      object-fit: cover;
+    }
+
+    .warm-row img {
+      width: 215px;
+      height: 135px;
+      object-fit: cover;
+    }
+
+    .highlight {
+      background: #fff0c9;
+      font-style: italic;
+    }
+
+    .bold {
+      font-weight: 700;
+    }
+
+    .bold-italic {
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .gold {
+      color: #d6a400;
+      font-weight: 700;
+      font-style: italic;
+      text-decoration: underline;
+    }
+
+    .signature {
+      font-family: "Courier New", Courier, monospace;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding: 12px 10px 90px;
+        font-size: 15px;
+        background-attachment: scroll;
+      }
+
+      .music-player {
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+      }
+
+      .music-player audio {
+        width: 100%;
+      }
+
+      .banner {
+        width: 100%;
+        max-width: 415px;
+      }
+
+      .image-row,
+      .opening-row {
+        flex-wrap: wrap;
+      }
+
+      .open-title {
+        font-size: 14px;
+        white-space: normal;
+        width: auto;
+        animation: fadeNote 1.5s ease forwards;
+        border-right: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="scroll-progress">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <div class="music-player">
+    <audio src="Scott Street.mp3" controls loop></audio>
+  </div>
+
+  <div class="open-screen" id="openScreen">
+    <div class="open-box">
+      <div class="open-title-wrap">
+        <span class="title-star one">★</span>
+        <span class="title-star two">★</span>
+        <span class="       <span class="title-star four">★</span>
+        <p class="open-title">Happy 26th birthday, my dear Keon.</p>
+      </div>
+
+      <p class="open-note">press play before reading, if you want to hear this the way I wrote it.</p>
+      <button class="open-button" id="openLetterButton">open this letter</button>
+    </div>
+  </div>
+
+  <div class="letter-content" id="letterContent">
+
+    <img src="1.jpg" class="banner" alt="Stained glass banner">
+
+    <div class="opening-row">
+      <img src="2.jpg" alt="My dearest image">
+      <img src="3.jpg" alt="Shadow image">
+    </div>
+
+    <p>I don't know if birthdays have ever been a big thing for you.</p>
+    <p>You were never someone who asked for something specific. Good food and good drink is all I know that you like when it comes to celebrating.</p>
+    <p>Maybe that's why I wanted to write instead.</p>
+    <p>Because words stay.</p>
+    <p>And maybe someday, years from now, when life feels unbearably heavy again, you'll find this letter and remember that once upon a time, someone looked at you, not just at the version everyone else saw, but at the parts you kept hidden from the world.</p>
+    <p>Someone saw you.</p>
+    <p>Someone loved you.</p>
+    <p>This birthday is different.</p>
+    <p>It's the first one without your dad.</p>
+    <p>There are some griefs that never become smaller. We simply become the ones who grow around them.</p>
+    <p>I know there will probably be moments today when you instinctively think about telling him something before remembering you can't. Maybe you'll hear a song he'd like. Maybe you'll see something funny and think of him. Maybe you'll become quiet for no reason at all.</p>
+    <p>If that happens...</p>
+    <p>I hope you don't fight it.</p>
+    <p>Love doesn't disappear when someone leaves.</p>
+    <p>It simply changes the way it exists.</p>
+    <p>If you miss him today, then let yourself miss him.</p>
+    <p>Because people as deeply loved as fathers deserve to be remembered with the same intensity they were loved.</p>
+    <p>And I hope somewhere, somehow, he'd be so proud of the man who's still trying, even when he feels lost.</p>
+    <p>I've watched you longer than you realize.</p>
+    <p>I've seen the kindness you pretend isn't there.</p>
+    <p>The softness you hide because life taught you that softness gets hurt.</p>
+    <p>The little things you do that you think nobody notices.</p>
+    <p>The way you carry responsibilities without asking for recognition.</p>
+    <p>The way you still laugh like a child whenever something genuinely catches you off guard.</p>
+    <p>The way you love, even if sometimes you don't know how to show it in the language I understand.</p>
+    <p>People think they know you.</p>
+    <p>I don't think they do.</p>
+    <p>Because beneath all the silence, the stubbornness, the walls...</p>
+    <p>I still see light.</p>
+    <p>Not perfect light.</p>
+    <p>Human light.</p>
+    <p>Your light.</p>
+    <p>The kind that flickers when it's exhausted but refuses to completely go out.</p>
+    <p>And I hope one day you stop being so hard on yourself.</p>
+    <p>We've survived things that should have broken us.</p>
+
+    <img src="4.jpg" class="small-img" alt="Hands image">
+    <img src="5.jpg" class="small-img" alt="Dark art image">
+
+    <p>We've loved each other while grieving.</p>
+    <p>While angry.</p>
+    <p>While confused.</p>
+    <p>While carrying wounds neither of us knew how to heal.</p>
+    <p>Sometimes we walked toward each other.</p>
+    <p>Sometimes we accidentally walked away.</p>
+    <p>But somehow...</p>
+    <p>We're still here.</p>
+
+    <div class="image-row">
+      <img src="6.jpg" class="row-img" alt="Swan image">
+      <img src="7.jpg" class="row-img" alt="Forest light image">
+    </div>
+
+    <p>Because the truth is,</p>
+    <p>you have become one of the people my soul recognizes even in the dark.</p>
+    <p>And maybe love is not always the bright, burning thing people write about.</p>
+    <p>Maybe sometimes love is the dim light left on in the hallway.</p>
+    <p>The blanket pulled over someone who fell asleep tired.</p>
+    <p>The message was typed and erased.</p>
+    <p>The prayer that was said quietly.</p>
+    <p>The hope that refuses to die,</p>
+    <p>even after everything in you has grown weary.</p>
+    <p>So if this year feels cold,</p>
+    <p>if grief comes like rain against the windows,</p>
+    <p>if you wake up some mornings feeling like the world has moved on without asking whether you were ready,</p>
+    <p>I hope you remember,</p>
+    <p>You do not have to be okay all at once.</p>
+    <p>You can be a person in pieces and still be worthy of being loved whole.</p>
+    <p>You can be grieving and still be growing.</p>
+    <p>You can be lost and still be on your way.</p>
+    <p>You can be tired and still be trying.</p>
+    <p>And trying, my love, is not...nothing.</p>
+    <p>It is brave.</p>
+    <p>It is quiet.</p>
+    <p>It is enough.</p>
+    <p>This is only the second birthday I've been blessed to celebrate with you.</p>
+
+    <div class="image-row cosmos-row">
+      <img src="8.jpg" alt="Galaxy image">
+    </div>
+
+    <p><span class="highlight">And maybe that doesn't sound like a long time.</span></p>
+    <p><span class="highlight">But in a universe this impossibly large...</span></p>
+    <p><span class="highlight">It feels miraculous.</span></p>
+    <p><span class="highlight">There are roughly 8 billion people alive on Earth.</span></p>
+    <p><span class="highlight">There are around 100 billion stars in our galaxy.</span></p>
+    <p><span class="highlight">Billions upon billions of galaxies beyond ours.</span></p>
+
+    <img src="10.jpg" class="wide-img" alt="Star field image">
+
+    <p><span class="highlight bold-italic">The odds that two particular strangers would be born in the same era, in the same country, make choices that crossed their paths, and become important chapters in each other's lives are so unimaginably small that they aren't meaningfully expressible by a single probability. Tiny decisions, choosing one school instead of another, taking one route home, saying yes to one conversation, can completely change who we ever meet.</span></p>
+    <p><span class="highlight bold-italic">If either of us had chosen differently, we might have remained strangers forever.</span></p>
+    <p><span class="highlight bold-italic">No memories.</span></p>
+    <p><span class="highlight bold-italic">No laughter.</span></p>
+    <p><span class="highlight bold-italic">No love.</span></p>
+    <p><span class="highlight bold-italic">No us.</span></p>
+    <p><span class="highlight bold-italic">That thought humbles me.</span></p>
+    <p><span class="highlight bold-italic">Out of everything the universe could have written.</span></p>
+    <p><span class="highlight bold-italic">It wrote you into my story.</span></p>
+
+    <img src="11.jpg" class="medium-img" alt="Connected stars image">
+
+    <p class="bold-italic">And me into yours.</p>
+    <p class="bold-italic">For that alone,</p>
+    <p class="bold-italic">I will always be grateful.</p>
+
+    <img src="12.jpg" class="medium-img" alt="Blue stars image">
+    <img src="13.jpg" class="medium-img" alt="Cosmic figure image">
+
+    <p class="bold">If growing older has taught me anything, it's this:</p>
+    <p class="bold">We are not here to become perfect.</p>
+    <p><span class="highlight bold">We are here to become more ourselves.</span></p>
+    <p><span class="highlight">I hope twenty-six is gentle with you.</span></p>
+    <p><span class="highlight">I hope it teaches you that strength doesn't always look like carrying everything alone.</span></p>
+    <p><span class="highlight">I hope it reminds you that vulnerability isn't weakness.</span></p>
+    <p><span class="highlight">I hope you laugh louder.</span></p>
+    <p><span class="highlight">Sleep better.</span></p>
+    <p><span class="highlight">Heal deeper.</span></p>
+    <p><span class="highlight">Forgive yourself more often.</span></p>
+    <p><span class="highlight">And I hope, little by little, you find your way back to the version of yourself you've been missing.</span></p>
+    <p><span class="highlight">Because I know he's still in there.</span></p>
+    <p><span class="highlight">I met him when I studied your soul. He is there.</span></p>
+
+    <img src="14.jpg" class="wide-img" alt="Flower image">
+
+    <p>I'm sorry I wasn't able to greet you the moment the clock struck midnight.</p>
+    <p>I wish I could tell you some dramatic story.</p>
+    <p>The truth is much simpler.</p>
+    <p>I studied until my body gave up.</p>
+    <p>I must have fallen asleep on the sofa without realizing it. ( This is a scheduled email. :) I wrote this a long time ago and poured my heart in it. That's how important you are to me.)</p>
+    <p>I know how much my dreams mean to me.</p>
+    <p>I hope you've always known that loving my dreams has never meant loving you less.</p>
+    <p>I don't let many people into my life.</p>
+    <p>I never have.</p>
+    <p>But I let you in.</p>
+    <p>Completely.</p>
+    <p>That has always meant something.</p>
+    <p>Thank you.</p>
+    <p>For every ordinary day that somehow became unforgettable because you were in it.</p>
+    <p>For every conversation.</p>
+    <p>Every detour.</p>
+    <p>Every version of us that existed just long enough to become a memory.</p>
+    <p>Every memory with you has become one of the quiet treasures of my life.</p>
+    <p>No matter where life eventually carries us, I don't think I'll ever stop being grateful that, in this impossibly vast universe, our paths crossed.</p>
+    <p class="bold-italic">You have been one of the greatest privileges of my existence.</p>
+
+    <div class="image-row warm-row">
+      <img src="15.jpg" alt="Warm light image">
+      <img src="16.jpg" alt="Sunlight image">
+      <img src="17.jpg" alt="Sunset image">
+    </div>
+
+    <p class="gold">Happy 26th birthday, my dear Keon.</p>
+    <p>I do not know what life will ask from us next.</p>
+    <p>I do not know how many more storms we will have to sit through,</p>
+    <p>how many times we will have to choose patience over pride,</p>
+    <p>or tenderness over fear.</p>
+    <p>But I know this much,</p>
+    <p>I would rather have known you in all your imperfect truth</p>
+    <p>than never have known you at all.</p>
+    <p>Even with the ache.</p>
+    <p>Even with the distance.</p>
+    <p>Even with the versions of us that did not know how to love gently yet.</p>
+    <p>Because some people pass through our lives like the weather.</p>
+    <p>And some arrive like a season the soul never fully leaves.</p>
+    <p>You are that kind of person to me.</p>
+    <p>A season.</p>
+    <p>A scar.</p>
+    <p>A softness.</p>
+    <p>A prayer I learned to say without words.</p>
+    <p>And on your birthday,</p>
+    <p>I hope life is kinder to you than it has been.</p>
+    <p>I hope the rain stops feeling like punishment</p>
+    <p>and starts feeling like the world is washing something clean.</p>
+    <p>I hope the mornings come lighter.</p>
+    <p>I hope your heart stops bracing for loss.</p>
+    <p>I hope your heart stops expecting for loss.</p>
+
+    <div class="gap"></div>
+
+    <p>I hope you learn that being loved does not always have to feel like something you must earn.</p>
+    <p>Because you are loved, Keon.</p>
+    <p>Not only when you are strong.</p>
+    <p>Not only when you are easy.</p>
+    <p>Not only when you know what to say.</p>
+    <p>You are loved even in your silence.</p>
+    <p class="bold-italic">Even in your grief.</p>
+    <p class="bold-italic">Even in the parts of you that still do not know how to be held.</p>
+    <p class="bold-italic">May this year return your kindness to you in quiet ways.</p>
+    <p class="bold-italic">May peace find the places inside you that have been hurting for far too long.</p>
+    <p class="bold-italic">May you never forget that your existence has already changed someone's world.</p>
+
+    <div class="big-gap"></div>
+
+    <p class="bold-italic">To the girl who never had anyone all throughout her life but herself. Mine. Thank you. And in the deepest part of my soul, I wish you a very long life, happiness, good health, and a happy happy happy birthday my dearest, Keon.</p>
+
+    <div class="big-gap"></div>
+
+    <div class="image-row ending-row">
+      <img src="19.jpg" alt="Ocean light image">
+      <img src="18.jpg" alt="Rain figure image">
+    </div>
+
+    <div class="big-gap"></div>
+
+    <p class="bold">With all the love my heart knows how to give,</p>
+    <p class="bold">and all the hope I carry inside it,</p>
+
+    <p class="signature">Lynn Jane L. Janier - your Puding.</p>
+
+  </div>
+
+  <script>
+    const openButton = document.getElementById("openLetterButton");
+    const openScreen = document.getElementById("openScreen");
+    const scrollProgressBar = document.getElementById("scrollProgressBar");
+
+    openButton.addEventListener("click", function () {
+      document.body.classList.add("letter-open");
+
+      setTimeout(function () {
+        openScreen.style.display = "none";
+      }, 950);
+    });
+
+    function updateScrollProgress() {
+      const scrollTop = window.scrollY;
+      const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = documentHeight > 0 ? (scrollTop / documentHeight) * 100 : 0;
+      scrollProgressBar.style.width = scrollPercent + "%";
+    }
+
+    window.addEventListener("scroll", updateScrollProgress);
+    window.addEventListener("load", updateScrollProgress);
+
+    const revealElements = document.querySelectorAll(
+      ".letter-content p, .letter-content img, .letter-content .image-row"
+    );
+
+    revealElements.forEach(function (element) {
+      element.classList.add("reveal");
+    });
+
+    const revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.05
+      }
+    );
+
+    revealElements.forEach(function (element) {
+      revealObserver.observe(element);
+    });
+  </script>
+
+</body>
+</html>
